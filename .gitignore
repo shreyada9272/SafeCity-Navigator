@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Android build files
+android/.gradle/
+android/**/build/
+android/local.properties
+android/captures/
+
+# Signing credentials
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
