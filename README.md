@@ -1,46 +1,57 @@
-# SafeCity Navigator — Android app project
+# SafeCity Navigator
 
-This is a separate Capacitor Android-app project made from the supplied SafeCity Navigator website.
+**A Safety-Focused Navigation System**
 
-## Important: original website preserved
+## Overview
 
-The original `index.html`, `css/style.css`, and `js/script.js` are copied into `www/` without intentional edits. This project displays that same web application inside an Android WebView, so the existing layout, map, route algorithms, and controls remain the source of truth. The original ZIP/project is not modified.
+SafeCity Navigator is a safety-focused navigation system designed to help users find safer and shorter routes to their destinations. It considers factors such as distance, road lighting, crowd density, and safety levels to provide route suggestions with user safety as a priority.
 
-## Requirements on Windows
+The system also helps users locate nearby emergency facilities, such as police stations and hospitals.
 
-1. Install Node.js LTS.
-2. Install Android Studio and its Android SDK.
-3. Open PowerShell in this folder.
-4. Run:
+## Key Features
 
-```powershell
-npm install
-npx cap add android
-npx cap sync android
-npx cap open android
-```
+- **Safe Route Navigation:** Suggests routes by considering both distance and safety factors.
+- **Shortest Path Finding:** Uses graph-based algorithms to calculate suitable routes.
+- **Safety-Based Route Selection:** Considers safety scores, road lighting, and crowd density while evaluating routes.
+- **Night Mode:** Applies additional risk consideration to poorly lit roads.
+- **Nearby Emergency Facilities:** Helps identify nearby police stations and hospitals.
+- **SOS Feature:** Provides a simulated emergency assistance feature.
+- **Trip History:** Maintains a record of previous navigation activities.
+- **Undo and Redo:** Allows users to manage navigation actions using stack-based operations.
 
-5. In Android Studio, wait for Gradle sync, select an emulator or connect an Android phone with USB debugging enabled, then press **Run**.
+## Technologies Used
 
-To create a debug APK from Android Studio, use **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Android Studio will show the output location.
+- HTML
+- CSS
+- JavaScript
+- Data Structures and Algorithms
 
-## After editing the web files
+## Algorithms and Data Structures
 
-If you later make changes inside `www/`, run:
+- **Dijkstra's Algorithm:** Used for weighted route calculation based on distance and safety.
+- **Breadth-First Search (BFS):** Used to find nearby emergency facilities.
+- **Graph and Adjacency List:** Represents the road network and connections between locations.
+- **Stack:** Used for emergency contact handling and undo/redo operations.
+- **Linked List:** Used to maintain trip history.
 
-```powershell
-npx cap sync android
-```
+## How Route Safety Is Calculated
 
-## Scope and limitations
+The system evaluates road safety using factors such as:
 
-- This packages the current browser-based project as an installable Android app; it does not turn the current simulated SOS into a real emergency service.
-- Existing sample city data and simulated time/crowd/safety information remain as they are.
-- GPS, live safety feeds, push notifications, and genuine emergency-service integration are not added by this packaging step.
-- The `java-original/` folder is retained in the parent original project, but the current browser interface executes the JavaScript in `www/js/script.js`.
+- Safety score
+- Street lighting
+- Crowd density
 
-## Project layout
+These factors are combined to calculate an average safety score. A risk factor is then derived and used with the distance to calculate the route's safety weight.
 
-- `www/` — copied website assets used by the Android app.
-- `package.json` — Capacitor dependencies and commands.
-- `capacitor.config.json` — Android app identity and web asset configuration.
+During night mode, additional weight is applied to poorly lit roads.
+
+## Limitations
+
+- The SOS functionality is simulated and does not send real emergency alerts.
+- Location, crowd density, and safety information use sample data.
+- Real-time safety feeds and emergency-service integration are not currently implemented.
+
+## Project Objective
+
+The primary objective of SafeCity Navigator is to make navigation more safety-conscious by combining traditional route-finding techniques with safety-related factors, helping users make better-informed travel decisions.
